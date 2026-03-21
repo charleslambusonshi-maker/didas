@@ -1,0 +1,18 @@
+Failed to send initial scanner heartbeat: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+Failed to send scanner heartbeat: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+Failed to send scanner heartbeat: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+Failed to send scanner heartbeat: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+Failed to send scanner heartbeat: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+Failed to send scanner heartbeat: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+Failed to send scanner heartbeat: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+Failed to send scanner heartbeat: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+Failed to send scanner heartbeat: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+Failed to send scanner heartbeat: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+Failed to send scanner heartbeat: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+Failed to send scanner heartbeat: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+Failed to send scanner heartbeat: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+Failed to send scanner heartbeat: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+Failed to send scanner heartbeat: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+Failed to send scanner heartbeat: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+Failed to send scanner heartbeat: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+Failed to send scanner heartbeat: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>

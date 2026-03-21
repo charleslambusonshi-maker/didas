@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIDAS Login/Register</title>
+<style>
+/* Reset & Font */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+body { height:100vh; display:flex; justify-content:center; align-items:center; background:linear-gradient(180deg,#2D0036,#82009C); }
+
+/* Wrapper */
+.wrapper { position:relative; width:1140px; height:690px; }
+
+/* Back Button */
+.back-btn {
+    position:absolute; top:-60px; left:10px; width:50px; height:45px;
+    display:flex; justify-content:center; align-items:center;
+    background:#2D0036; border:2px solid #9D7BC9; border-radius:20px;
+    color:#9D7BC9; font-size:25px; font-weight:600; text-decoration:none;
+    transition:0.3s; z-index:999;
+}
+.back-btn:hover { background:#9D7BC9; color:white; }
+
+/* Container */
+.container {
+    display:flex; width:100%; height:100%;
+    border-radius:30px; border:4px solid #9D7BC9; overflow:hidden;
+    transition: all 0.6s ease-in-out; position:relative;
+}
+
+/* Panels */
+.panel {
+    width:50%; height:100%;
+    display:flex; flex-direction:column;
+    justify-content:center; align-items:center;
+    padding:40px; transition: all 0.6s ease-in-out;
+}
+
+/* Left Panel */
+.left-panel {
+    background:#9D7BC9; color:white;
+    text-align:center; display:flex; flex-direction:column;
+    justify-content:center; align-items:center;
+    transition: all 0.6s ease-in-out;
+}
+.left-panel h1 { font-size:35px; margin-bottom:15px; }
+.left-panel p.desc { margin-bottom:30px; font-size:18px; }
+.left-panel ul.features { list-style:none; line-height:40px; font-size:16px; text-align:center; padding:0; }
+
+/* Right Panel */
+.right-panel {
+    background:#2D0036; color:white;
+    display:flex; flex-direction:column;
+    justify-content:flex-start; align-items:center;
+    text-align:center; position:relative;
+}
+.form-wrapper {
+    width:100%; max-width:350px;
+    display:flex; flex-direction:column; align-items:center;
+    transition: opacity 0.5s ease;
+}
+.form-wrapper.hide { opacity:0; position:absolute; top:0; left:0; pointer-events:none; }
+
+/* Form Elements */
+.form-title { font-size:35px; color:#D97BC9; margin-bottom:25px; }
+.subtitle { font-size:15px; margin-bottom:40px; }
+form { width:100%; display:flex; flex-direction:column; }
+label { margin-top:15px; margin-bottom:5px; font-size:14px; color:white; text-align:left; }
+input { height:45px; border:none; border-radius:15px; background:#D9D9D9; padding:10px; margin-bottom:10px; }
+button { margin-top:25px; height:50px; border:none; border-radius:15px; background:#9D7BC9; color:white; font-weight:600; cursor:pointer; transition:0.3s; }
+button:hover { background:#b490e3; }
+.register { margin-top:15px; font-size:14px; text-align:center; }
+.register a { color:#D97BC9; text-decoration:none; font-weight:600; }
+.success-msg { margin-top:15px; color:#4BB543; font-weight:600; display:none; transition: all 0.5s ease; }
+
+/* Slide animation */
+.container.active .left-panel { transform: translateX(100%); }
+.container.active .right-panel { transform: translateX(-100%); }
+
+/* Responsive */
+@media (max-width:900px){
+    .container { flex-direction:column; height:auto; }
+    .panel { width:100%; padding:40px; }
+    .form-wrapper.hide { position:relative; }
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<a href="/" class="back-btn">←</a>
+
+<div class="container" id="container">
+    <!-- Left Panel -->
+    <div class="panel left-panel" id="leftPanel">
+        <h1 id="leftTitle">Welcome Back!</h1>
+        <p class="desc" id="leftDesc">Sign in to access your attendance dashboard</p>
+        <ul class="features" id="leftFeatures">
+            <li>⏰ Track your work hours</li>
+            <li>📊 View your attendance history</li>
+            <li>📈 Monitor your statistics</li>
+            <li>🔒 Your data is secure</li>
+        </ul>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="panel right-panel">
+        <!-- Login Form -->
+        <div id="loginForm" class="form-wrapper">
+            <h1 class="form-title">Sign In</h1>
+            <p class="subtitle">Access your attendance dashboard</p>
+            <form method="POST" action="{{ url_for('auth_page') }}">
+                <input type="hidden" name="login_submit" value="1">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter your password" required>
+                <button type="submit">Sign In</button>
+            </form>
+            <p class="register">
+                Don’t have an account? <a href="#" id="showRegister">Register here</a>
+            </p>
+        </div>
+
+        <!-- Register Form -->
+        <div id="registerForm" class="form-wrapper hide">
+            <h1 class="form-title">Create Account</h1>
+            <p class="subtitle">Join DIDAS today and simplify your attendance tracking</p>
+            <form id="regForm" method="POST" action="{{ url_for('register') }}">
+                <label>Full Name</label>
+                <input type="text" name="fullname" placeholder="Enter your full name" required>
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+                <label>ID Number</label>
+                <input type="text" name="id_number" placeholder="Enter your ID Number" required>
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter a password" required>
+                <button type="submit" id="registerBtn">Register</button>
+            </form>
+            <p class="success-msg" id="successMsg">You are successfully registered!</p>
+            <p class="register">
+                Already have an account? <a href="#" id="showLogin">Sign in here</a>
+            </p>
+        </div>
+    </div>
+</div>
+</div>
+
+<script>
+const container = document.getElementById('container');
+const showRegister = document.getElementById('showRegister');
+const showLogin = document.getElementById('showLogin');
+const loginForm = document.getElementById('loginForm');
+const registerForm = document.getElementById('registerForm');
+const leftTitle = document.getElementById('leftTitle');
+const leftDesc = document.getElementById('leftDesc');
+const leftFeatures = document.getElementById('leftFeatures');
+const regForm = document.getElementById("regForm");
+const successMsg = document.getElementById("successMsg");
+
+// Auto swap if URL has #registerForm
+if(window.location.hash === '#registerForm') {
+    container.classList.add('active');
+    loginForm.classList.add('hide');
+    registerForm.classList.remove('hide');
+    leftTitle.textContent = 'DIDAS';
+    leftDesc.textContent = 'Digital Attendance System';
+    leftFeatures.innerHTML = `
+        <li>⏰ Easy Time Tracking</li>
+        <li>📊 Automatic Record Keeping</li>
+        <li>🔒 Secure & Private</li>
+        <li>📱 Access Anywhere</li>`;
+}
+
+// Swap to Register
+showRegister.addEventListener('click', e=>{
+    e.preventDefault();
+    container.classList.add('active');
+    loginForm.classList.add('hide');
+    registerForm.classList.remove('hide');
+    leftTitle.textContent = 'DIDAS';
+    leftDesc.textContent = 'Digital Attendance System';
+    leftFeatures.innerHTML = `
+        <li>⏰ Easy Time Tracking</li>
+        <li>📊 Automatic Record Keeping</li>
+        <li>🔒 Secure & Private</li>
+        <li>📱 Access Anywhere</li>`;
+});
+
+// Swap to Login
+showLogin.addEventListener('click', e=>{
+    e.preventDefault();
+    container.classList.remove('active');
+    loginForm.classList.remove('hide');
+    registerForm.classList.add('hide');
+    leftTitle.textContent = 'Welcome Back!';
+    leftDesc.textContent = 'Sign in to access your attendance dashboard';
+    leftFeatures.innerHTML = `
+        <li>⏰ Track your work hours</li>
+        <li>📊 View your attendance history</li>
+        <li>📈 Monitor your statistics</li>
+        <li>🔒 Your data is secure</li>`;
+});
+
+// Handle Register Form Submission via Fetch
+regForm.addEventListener("submit", function(e) {
+    e.preventDefault(); // Prevent default form submission
+
+    fetch(regForm.action, {
+        method: "POST",
+        body: new FormData(regForm)
+    })
+    .then(response => {
+        if(response.redirected){
+            window.location.href = response.url;
+        } else {
+            // Show success and auto swap to login
+            successMsg.style.display = "block";
+            setTimeout(() => {
+                container.classList.remove('active');
+                loginForm.classList.remove('hide');
+                registerForm.classList.add('hide');
+                leftTitle.textContent = 'Welcome Back!';
+                leftDesc.textContent = 'Sign in to access your attendance dashboard';
+                leftFeatures.innerHTML = `
+                    <li>⏰ Track your work hours</li>
+                    <li>📊 View your attendance history</li>
+                    <li>📈 Monitor your statistics</li>
+                    <li>🔒 Your data is secure</li>`;
+                successMsg.style.display = "none";
+            }, 1500);
+        }
+    })
+    .catch(err => console.log(err));
+});
+</script>
+</body>
+</html>

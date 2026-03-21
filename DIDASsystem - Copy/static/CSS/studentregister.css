@@ -1,0 +1,66 @@
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#2a0036,#8c00a8);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+.form-box{
+width: 50rem;
+height: 45rem;
+padding:30px;
+border-radius:15px;
+background:linear-gradient(#f0f0f0,#000);
+text-align:center;
+flex-display: column;
+
+}
+
+
+.logo{
+  font-size:50px;
+  font-weight:bold;
+
+  background: linear-gradient(to right, red, blue);
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent;
+}
+
+
+
+
+.form{
+    margin-top: 10rem;
+    
+}
+input,select{
+width: 48.8rem;
+padding:10px;
+margin:12px 0;
+border:none;
+border-radius:6px;
+
+}
+
+.row{
+display:flex;
+gap:10px;
+}
+
+button{
+width:100%;
+padding:10px;
+margin-top:10rem;
+border:none;
+border-radius:10px;
+background:#8e6bdb;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
